@@ -1,25 +1,27 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name:  .Release.Name -deployment
+  name: {{ .Release.Name }}-deployment
   labels:
-    app:  .Release.Name 
+    app: {{ .Release.Name }}
 spec:
-  replicas:  .Values.replicaCount 
+  {{- if not .Values.autoscaling }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
   selector:
     matchLabels:
-      app:  .Release.Name 
+      app: {{ .Release.Name }}
   template:
     metadata:
       labels:
-        app:  .Release.Name 
+        app: {{ .Release.Name }}
     spec:
       containers:
         - name: django
-          image: " .Values.image.repository : .Values.image.tag "
-          imagePullPolicy:  .Values.image.pullPolicy 
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
-            - containerPort:  .Values.service.targetPort 
+            - containerPort: {{ .Values.service.targetPort }}
           envFrom:
             - configMapRef:
-                name:  .Release.Name -config
+                name: {{ .Release.Name }}-config

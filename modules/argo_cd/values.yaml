@@ -1,0 +1,32 @@
+server:
+  service:
+    type: LoadBalancer
+  extraArgs:
+    - --insecure
+
+configs:
+  params:
+    server.insecure: true
+  cm:
+    admin.enabled: "true"
+    timeout.reconciliation: 30s
+  secret:
+    argocdServerAdminPassword: "$2a$10$rJ5GzLbS1k7HXJKF4OArCOmFJMnEC0IOhfBSn.XDqJcnYraLQHnKi"
+
+controller:
+  resources:
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+    requests:
+      cpu: "250m"
+      memory: "256Mi"
+
+repoServer:
+  resources:
+    limits:
+      cpu: "300m"
+      memory: "256Mi"
+    requests:
+      cpu: "100m"
+      memory: "128Mi"

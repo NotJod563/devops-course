@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: django-app-repo
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: repository
+type: Opaque
+stringData:
+  type: git
+  url: {{ " .Values.gitRepoUrl " }}
+  username: NotJod563
+  password: github_pat_XXXXXXXXXXXXXXXXXXXX

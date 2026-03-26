@@ -64,3 +64,11 @@ output "argocd_namespace" {
 output "oidc_provider_arn" {
   value = module.eks.oidc_provider_arn
 }
+
+output "db_endpoint" {
+  value = module.rds.rds_endpoint
+}
+
+output "aurora_endpoint" {
+  value = module.rds.aurora_cluster_endpoint
+}

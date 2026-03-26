@@ -87,6 +87,61 @@ kubectl get configmap
 | **HPA** | Автоскейлінг від 2 до 6 подів при CPU > 70% |
 | **ConfigMap** | Змінні середовища для Django |
 
-## Автор
 
-Чабанов
+# Terraform RDS Module
+
+Універсальний модуль для створення керованої БД в AWS.
+Підтримує звичайну RDS та Aurora Cluster.
+
+## Використання
+
+```hcl
+module "rds" {
+  source             = "./modules/rds"
+  name               = "myapp-db"
+  use_aurora         = false
+  engine             = "postgres"
+  engine_version     = "17.2"
+  instance_class     = "db.t3.medium"
+  allocated_storage  = 20
+  db_name            = "myapp"
+  username           = "postgres"
+  password           = "yourpassword"
+  vpc_id             = module.vpc.vpc_id
+  subnet_private_ids = module.vpc.private_subnets
+  subnet_public_ids  = module.vpc.public_subnets
+  multi_az           = true
+
+  parameters = {
+    max_connections = "200"
+  }
+}
+```
+
+## Як змінити тип БД
+
+- **Звичайна RDS:** `use_aurora = false`, `engine = "postgres"`
+- **Aurora:** `use_aurora = true`, `engine_cluster = "aurora-postgresql"`
+
+## Змінні
+
+| Змінна | Тип | Опис | Default |
+|---|---|---|---|
+| `name` | `string` | Назва інстансу | — |
+| `use_aurora` | `bool` | Aurora чи RDS | `false` |
+| `engine` | `string` | Engine для RDS | `postgres` |
+| `engine_cluster` | `string` | Engine для Aurora | `aurora-postgresql` |
+| `instance_class` | `string` | Клас інстансу | `db.t3.medium` |
+| `allocated_storage` | `number` | Обсяг в ГБ | `20` |
+| `multi_az` | `bool` | Мульти-AZ | `false` |
+| `parameters` | `map(string)` | Параметри БД | `{}` |
+| `parameter_group_family_rds` | `string` | Родина для RDS | `postgres17` |
+| `parameter_group_family_aurora` | `string` | Родина для Aurora | `aurora-postgresql15` |
+
+## Як змінити клас інстансу
+
+Змініть значення `instance_class`, наприклад:
+
+- `db.t3.micro` — dev
+- `db.t3.medium` — staging
+- `db.r6g.large` — production

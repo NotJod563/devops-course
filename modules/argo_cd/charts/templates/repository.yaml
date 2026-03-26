@@ -8,6 +8,6 @@ metadata:
 type: Opaque
 stringData:
   type: git
-  url: {{ " .Values.gitRepoUrl " }}
+  url:  .Values.gitRepoUrl 
   username: NotJod563
   password: github_pat_XXXXXXXXXXXXXXXXXXXX

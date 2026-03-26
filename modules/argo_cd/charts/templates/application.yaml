@@ -8,15 +8,15 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: {{ " .Values.gitRepoUrl " }}
-    targetRevision: {{ " .Values.gitTargetRevision " }}
+    repoURL:  .Values.gitRepoUrl 
+    targetRevision:  .Values.gitTargetRevision 
     path: charts/django-app
     helm:
       valueFiles:
         - values.yaml
   destination:
     server: https://kubernetes.default.svc
-    namespace: {{ " .Values.appNamespace " }}
+    namespace:  .Values.appNamespace 
   syncPolicy:
     automated:
       prune: true

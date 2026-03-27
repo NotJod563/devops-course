@@ -1,0 +1,3 @@
+gitRepoUrl: "https://github.com/NotJod563/infra.git"
+gitTargetRevision: "main"
+appNamespace: "django-app"

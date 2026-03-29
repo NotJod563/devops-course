@@ -31,8 +31,8 @@ spec:
     }
 
     environment {
-        AWS_ACCOUNT_ID = "123456789012"
-        AWS_REGION     = "us-west-2"
+        AWS_ACCOUNT_ID = "987654321098"
+        AWS_REGION     = "eu-central-1"
         ECR_REPO       = "django-app"
         IMAGE_TAG      = "${env.BUILD_NUMBER}"
         GIT_REPO       = "https://github.com/NotJod563/infra.git"

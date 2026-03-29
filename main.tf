@@ -58,6 +58,8 @@ module "jenkins" {
   cluster_endpoint = module.eks.cluster_endpoint
   cluster_ca_cert  = module.eks.cluster_ca_certificate
   cluster_name     = module.eks.cluster_name
+  oidc_provider_arn = module.eks.oidc_provider_arn
+  oidc_provider_url = module.eks.oidc_provider_url
 }
 
 module "argo_cd" {
